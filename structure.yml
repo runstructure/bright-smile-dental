@@ -1,0 +1,28 @@
+version: 1
+name: Bright Smile Dental
+maintainer: michael
+schema:
+  min-app: 8
+gating:
+  company/: founder
+  departments/*/mission.md: founder
+  skills/: owner
+  memory/: open
+departments:
+  - name: clients
+    lifecycle: [intake, active, recall]
+  - name: operations
+    lifecycle: [drafts, active]
+defaults:
+  runner: codex-cli
+  model: gpt-6.2-astra
+framework-routines:
+  - name: memory-log
+    description: keep memory/log/ current when history moves
+    engine: built-in
+    on: change
+    command: log
+  - name: hello
+    description: summarize the company shape and canon
+    engine: built-in
+    command: hello
